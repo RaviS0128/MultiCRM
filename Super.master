@@ -1,0 +1,28 @@
+<%@ Master Language="C#" CodeFile="Super.master.cs" Inherits="SuperMaster" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Platform admin</title>
+    <link rel="stylesheet" href="Site.css?v=7" />
+</head>
+<body>
+<form id="form1" runat="server">
+    <div class="app">
+        <div class="content">
+            <header class="topbar">
+                <span class="logo">SaaS</span>
+                <b>&nbsp;Platform admin</b>
+                <span class="sp"></span>
+                <span class="user"><asp:Literal ID="litUser" runat="server" Mode="Encode" /></span>
+                <asp:LinkButton ID="btnLogout" runat="server" CssClass="logout" OnClick="Logout" CausesValidation="false">Logout</asp:LinkButton>
+            </header>
+            <main>
+                <asp:ContentPlaceHolder ID="Body" runat="server" />
+            </main>
+        </div>
+    </div>
+</form>
+</body>
+</html>

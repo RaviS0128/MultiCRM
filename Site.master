@@ -1,0 +1,78 @@
+<%@ Master Language="C#" CodeFile="Site.master.cs" Inherits="SiteMaster" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agency CRM</title>
+    <link rel="stylesheet" href="Site.css?v=6" />
+</head>
+<body>
+<form id="form1" runat="server">
+    <asp:ScriptManager runat="server" />
+    <script src="app.js?v=6"></script>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="logo">CRM</span>
+                <span class="brand-name"><%: CrmSettings.BusinessName %></span>
+            </div>
+            <nav>
+                <div class="group">Overview</div>
+                <a class="nav i-dashboard" href="Dashboard.aspx">Dashboard</a>
+                <asp:HyperLink ID="lnkReports" runat="server" CssClass="nav i-reports" NavigateUrl="Reports.aspx" Text="Reports" />
+                <asp:HyperLink ID="lnkConversion" runat="server" CssClass="nav i-conversion" NavigateUrl="Conversion.aspx" Text="Conversion" />
+                <asp:HyperLink ID="lnkPerformance" runat="server" CssClass="nav i-targets" NavigateUrl="Performance.aspx" Text="Team performance" />
+                <asp:HyperLink ID="lnkBuilder" runat="server" CssClass="nav i-reports" NavigateUrl="ReportBuilder.aspx" Text="Report builder" />
+
+                <div class="group">Sales</div>
+                <a class="nav i-leads" href="Default.aspx">Leads</a>
+                <a class="nav i-pipeline" href="Pipeline.aspx">Pipeline</a>
+                <a class="nav i-follow" href="FollowUps.aspx">Follow-ups</a>
+                <asp:HyperLink ID="lnkCustomers" runat="server" CssClass="nav i-customers" NavigateUrl="Customers.aspx" Text="Customers" />
+                <asp:HyperLink ID="lnkTargets" runat="server" CssClass="nav i-targets" NavigateUrl="Targets.aspx" Text="Targets" />
+
+                <div class="group">Billing</div>
+                <asp:HyperLink ID="lnkQuotes" runat="server" CssClass="nav i-quotes" NavigateUrl="Quotes.aspx" Text="Quotations" />
+                <asp:HyperLink ID="lnkInvoices" runat="server" CssClass="nav i-invoices" NavigateUrl="Invoices.aspx" Text="Invoices" />
+                <asp:HyperLink ID="lnkPayments" runat="server" CssClass="nav i-payments" NavigateUrl="Payments.aspx" Text="Payments" />
+                <asp:HyperLink ID="lnkServices" runat="server" CssClass="nav i-services" NavigateUrl="Services.aspx" Text="Services" />
+
+                <div class="group">Operations</div>
+                <asp:HyperLink ID="lnkInventory" runat="server" CssClass="nav i-services" NavigateUrl="Inventory.aspx" Text="Inventory" />
+                <asp:HyperLink ID="lnkAttendance" runat="server" CssClass="nav i-follow" NavigateUrl="Attendance.aspx" Text="Attendance" />
+                <a class="nav i-payments" href="Payroll.aspx">Payroll</a>
+
+                <div class="group">Engage</div>
+                <asp:HyperLink ID="lnkCampaigns" runat="server" CssClass="nav i-campaigns" NavigateUrl="Campaigns.aspx" Text="Campaigns" />
+                <a class="nav i-replies" href="QuickReplies.aspx">Quick replies</a>
+                <asp:HyperLink ID="lnkAi" runat="server" CssClass="nav i-replies" NavigateUrl="AiAgent.aspx" Text="AI agent" />
+                <asp:HyperLink ID="lnkAuto" runat="server" CssClass="nav i-replies" NavigateUrl="AutoReply.aspx" Text="Auto reply" />
+                <asp:HyperLink ID="lnkSms" runat="server" CssClass="nav i-sms" NavigateUrl="SmsTemplates.aspx" Text="SMS templates" />
+                <a class="nav i-tickets" href="Tickets.aspx">Tickets</a>
+
+                <div class="group">Administration</div>
+                <asp:HyperLink ID="lnkTeam" runat="server" CssClass="nav i-team" NavigateUrl="Users.aspx" Text="Team" />
+                <asp:HyperLink ID="lnkImport" runat="server" CssClass="nav i-import" NavigateUrl="Import.aspx" Text="Import" />
+                <asp:HyperLink ID="lnkAudit" runat="server" CssClass="nav i-audit" NavigateUrl="Audit.aspx" Text="Audit log" />
+                <a class="nav i-settings" href="Settings.aspx">Settings</a>
+            </nav>
+        </aside>
+        <div class="backdrop"></div>
+        <div class="content">
+            <header class="topbar">
+                <button type="button" class="menu-toggle" aria-label="Menu">&#9776;</button>
+                <span class="sp"></span>
+                <a href="Notifications.aspx" class="bell" title="Notifications"><span class="bell-ico">&#128276;</span><asp:Literal ID="litBell" runat="server" /></a>
+                <asp:HyperLink ID="lnkUnread" runat="server" NavigateUrl="Default.aspx" CssClass="badge-unread" Visible="false" />
+                <span class="user"><asp:Literal ID="litUser" runat="server" Mode="Encode" /></span>
+                <asp:LinkButton ID="btnLogout" runat="server" CssClass="logout" OnClick="Logout" CausesValidation="false">Logout</asp:LinkButton>
+            </header>
+            <main>
+                <asp:ContentPlaceHolder ID="Body" runat="server" />
+            </main>
+        </div>
+    </div>
+</form>
+</body>
+</html>
